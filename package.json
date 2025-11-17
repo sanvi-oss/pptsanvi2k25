@@ -1,0 +1,10 @@
+{
+  "name": "ppt-uday",
+  "version": "1.0.0",
+  "description": "PowerPoint project",
+  "scripts": {
+    "start": "cd Ether-x-ppt1 && npm run dev",
+    "dev": "cd Ether-x-ppt1 && npm run dev",
+    "install": "cd Ether-x-ppt1 && npm run install-all"
+  }
+}
