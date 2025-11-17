@@ -16,19 +16,40 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const token = localStorage.getItem('token');
-    if (token) {
+    const userData = localStorage.getItem('user');
+    if (token && userData) {
+      try {
+        const parsedUser = JSON.parse(userData);
+        setUser({ ...parsedUser, token });
+      } catch (error) {
+        setUser({ token });
+      }
+    } else if (token) {
       setUser({ token });
+    } else {
+      // Create demo user if no authentication exists
+      const demoUser = {
+        name: 'Demo User',
+        email: 'demo@example.com',
+        token: 'demo-token',
+        isDemo: true
+      };
+      localStorage.setItem('token', 'demo-token');
+      localStorage.setItem('user', JSON.stringify(demoUser));
+      setUser(demoUser);
     }
     setLoading(false);
   }, []);
 
   const login = (userData) => {
     localStorage.setItem('token', userData.token);
+    localStorage.setItem('user', JSON.stringify(userData));
     setUser(userData);
   };
 
   const logout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('user');
     setUser(null);
   };
 

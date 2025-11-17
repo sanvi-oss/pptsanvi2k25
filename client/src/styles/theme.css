@@ -1,57 +1,195 @@
-/* Custom Theme Colors */
+/* EtherXPPT Enhanced Dark Gold Theme */
 :root {
-  --primary-bg: #1B1A17;
-  --primary-text: #F0A500;
-  --secondary-text: #E5E7EB;
-  --card-bg: #374151;
-  --border-color: #4B5563;
-  --hover-bg: #4B5563;
+  --primary-dark: #1B1A17;
+  --accent-gold: #F0A500;
+  --text-light: #FFFFFF;
+  --gold-hover: #d48f00;
+  --gold-transparent: rgba(240, 165, 0, 0.6);
+  --gold-glow: rgba(240, 165, 0, 0.2);
+  --canvas-white: #FFFFFF;
+  --shadow-gold: 0 4px 12px rgba(240, 165, 0, 0.15);
+  --shadow-gold-strong: 0 8px 25px rgba(240, 165, 0, 0.3);
 }
 
-/* Global theme overrides */
+/* Enhanced Theme Classes */
 .theme-bg {
-  background-color: var(--primary-bg);
+  background: var(--primary-dark);
 }
 
 .theme-text {
-  color: var(--primary-text);
+  color: var(--accent-gold);
 }
 
-.theme-text-secondary {
-  color: var(--secondary-text);
+.theme-text-light {
+  color: var(--text-light);
 }
 
 .theme-card {
-  background-color: var(--card-bg);
-  border-color: var(--border-color);
+  background: var(--primary-dark);
+  border: 1px solid var(--accent-gold);
+  border-radius: 12px;
+  box-shadow: var(--shadow-gold);
+  transition: all 0.2s ease;
+}
+
+.theme-card:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-gold-strong);
 }
 
 .theme-button-primary {
-  background-color: var(--primary-text);
-  color: var(--primary-bg);
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-gold);
 }
 
 .theme-button-primary:hover {
-  opacity: 0.9;
+  background: var(--gold-hover);
+  transform: scale(1.02);
 }
 
 .theme-button-secondary {
-  background-color: var(--card-bg);
-  color: var(--secondary-text);
-  border-color: var(--border-color);
+  background: transparent;
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .theme-button-secondary:hover {
-  background-color: var(--hover-bg);
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  transform: scale(1.02);
 }
 
 .theme-input {
-  background-color: var(--card-bg);
-  border-color: var(--border-color);
-  color: var(--secondary-text);
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--text-light);
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: all 0.2s ease;
+}
+
+.theme-input::placeholder {
+  color: var(--gold-transparent);
 }
 
 .theme-input:focus {
-  border-color: var(--primary-text);
-  box-shadow: 0 0 0 2px rgba(240, 165, 0, 0.2);
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 2px var(--gold-glow);
+}
+
+/* Navbar specific styling */
+.theme-navbar {
+  background: var(--primary-dark);
+  border-bottom: 1px solid var(--accent-gold);
+}
+
+/* Sidebar specific styling */
+.theme-sidebar {
+  background: var(--primary-dark);
+  border-right: 1px solid var(--accent-gold);
+}
+
+/* Slide thumbnail styling */
+.theme-slide-thumbnail {
+  border: 1px solid var(--accent-gold);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.theme-slide-thumbnail:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-gold);
+}
+
+.theme-slide-thumbnail.selected {
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  box-shadow: var(--shadow-gold-strong);
+}
+
+/* Toolbar styling */
+.theme-toolbar {
+  background: var(--primary-dark);
+  border-bottom: 1px solid var(--accent-gold);
+}
+
+.theme-toolbar-icon {
+  color: var(--accent-gold);
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.theme-toolbar-icon:hover {
+  background: var(--gold-glow);
+  transform: scale(1.1);
+}
+
+.theme-toolbar-icon.active {
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+}
+
+/* Modal styling */
+.theme-modal {
+  background: var(--primary-dark);
+  border: 1px solid var(--accent-gold);
+  border-radius: 12px;
+  box-shadow: var(--shadow-gold-strong);
+}
+
+/* Canvas styling */
+.theme-canvas {
+  background: var(--canvas-white);
+  border: 2px solid var(--accent-gold);
+  border-radius: 8px;
+}
+
+/* Animation utilities */
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.gold-glow {
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+
+/* Ribbon tab styling */
+.theme-ribbon-tab {
+  background: transparent;
+  color: var(--accent-gold);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.theme-ribbon-tab:hover {
+  background: var(--gold-glow);
+}
+
+.theme-ribbon-tab.active {
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  box-shadow: var(--shadow-gold);
 }

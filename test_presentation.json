@@ -1,0 +1,34 @@
+{
+  "slides": [
+    {
+      "id": 1,
+      "title": "Test Slide 1",
+      "content": "This is a test presentation for file operations",
+      "background": "#ffffff",
+      "textColor": "#000000",
+      "layout": "Title and Content",
+      "elements": [],
+      "animations": [],
+      "transition": { "type": "none", "duration": 0 },
+      "timing": { "advance": "click", "duration": null }
+    },
+    {
+      "id": 2,
+      "title": "Test Slide 2",
+      "content": "Second slide for testing",
+      "background": "#ffffff",
+      "textColor": "#000000",
+      "layout": "Title and Content",
+      "elements": [],
+      "animations": [],
+      "transition": { "type": "none", "duration": 0 },
+      "timing": { "advance": "click", "duration": null }
+    }
+  ],
+  "theme": {
+    "name": "Office",
+    "colors": ["#FFFFFF", "#1F4E79", "#0F2027"],
+    "fonts": { "heading": "Calibri Light", "body": "Calibri" }
+  },
+  "slideSize": { "width": 1920, "height": 1080 }
+}

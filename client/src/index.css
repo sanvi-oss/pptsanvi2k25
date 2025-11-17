@@ -2,29 +2,173 @@
 @tailwind components;
 @tailwind utilities;
 
+/* EtherXPPT Dark Gold Theme Variables */
+:root {
+  --primary-dark: #1B1A17;
+  --accent-gold: #F0A500;
+  --text-light: #FFFFFF;
+  --gold-hover: #d48f00;
+  --gold-transparent: rgba(240, 165, 0, 0.6);
+  --gold-glow: rgba(240, 165, 0, 0.2);
+  --canvas-white: #FFFFFF;
+  --shadow-gold: 0 4px 12px rgba(240, 165, 0, 0.15);
+}
+
 * {
   box-sizing: border-box;
 }
 
+/* Global theme application */
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  background-color: #1B1A17;
-  color: #F0A500;
+  background: var(--primary-dark);
+  color: var(--text-light);
 }
 
+/* Primary Button Styling */
 .btn-primary {
-  background-color: #F0A500;
-  color: #000;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  padding: 10px 18px;
+  border-radius: 10px;
   border: none;
   cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-gold);
 }
 
-.panel {
-  background-color: #2A2A2A;
-  border: 1px solid #444;
-  border-radius: 0.5rem;
+.btn-primary:hover {
+  background: var(--gold-hover);
+  transform: scale(1.02);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  transform: none;
+}
+
+/* Secondary Button Styling */
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+/* Input Field Styling */
+.input-themed {
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--text-light);
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.input-themed::placeholder {
+  color: var(--gold-transparent);
+}
+
+.input-themed:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--gold-glow);
+  border-color: var(--accent-gold);
+}
+
+/* Panel/Card Styling */
+.panel-themed {
+  background: var(--primary-dark);
+  border: 1px solid var(--accent-gold);
+  border-radius: 12px;
   padding: 1rem;
+  box-shadow: var(--shadow-gold);
+}
+
+/* Navbar Styling */
+.navbar-themed {
+  background: var(--primary-dark);
+  border-bottom: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+/* Sidebar Styling */
+.sidebar-themed {
+  background: var(--primary-dark);
+}
+
+.slide-thumbnail {
+  border: 1px solid var(--accent-gold);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.slide-thumbnail:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-gold);
+}
+
+.slide-thumbnail.selected {
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+}
+
+/* Toolbar Styling */
+.toolbar-themed {
+  background: var(--primary-dark);
+}
+
+.toolbar-icon {
+  color: var(--accent-gold);
+  transition: all 0.2s ease;
+}
+
+.toolbar-icon:hover {
+  transform: scale(1.1);
+}
+
+.toolbar-icon.active {
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+}
+
+/* Modal Styling */
+.modal-themed {
+  background: var(--primary-dark);
+  border: 1px solid var(--accent-gold);
+  border-radius: 12px;
+  color: var(--text-light);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Canvas Styling */
+.canvas-themed {
+  background: var(--canvas-white);
+  border: 2px solid var(--accent-gold);
+  border-radius: 8px;
+}
+
+/* Hover animations */
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* Gold glow effect */
+.gold-glow {
+  box-shadow: 0 0 20px var(--gold-glow);
 }

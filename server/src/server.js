@@ -7,6 +7,8 @@ import { createServer } from 'http';
 import { Server } from 'socket.io';
 import connectDB from './config/database.js';
 import authRoutes from './routes/auth.js';
+import presentationsRoutes from './routes/presentations.js';
+import './models/Presentation.js';
 
 dotenv.config();
 
@@ -61,6 +63,7 @@ app.get('/api/health', (req, res) => {
 
 // API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/presentations', presentationsRoutes);
 
 // Forgot password route (temporary)
 app.post('/api/auth/forgot-password', async (req, res) => {

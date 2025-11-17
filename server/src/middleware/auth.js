@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
-export const authenticateToken = async (req, res, next) => {
+const auth = async (req, res, next) => {
   try {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
@@ -18,7 +18,7 @@ export const authenticateToken = async (req, res, next) => {
       return res.status(401).json({ message: 'User not found' });
     }
 
-    req.user = { userId: user._id, email: user.email, name: user.name };
+    req.user = { id: user._id, userId: user._id, email: user.email, name: user.name };
     next();
   } catch (error) {
     if (error.name === 'TokenExpiredError') {
@@ -42,7 +42,7 @@ export const optionalAuth = async (req, res, next) => {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
       const user = await User.findById(decoded.userId).select('-password');
       if (user) {
-        req.user = { userId: user._id, email: user.email, name: user.name };
+        req.user = { id: user._id, userId: user._id, email: user.email, name: user.name };
       }
     }
     
@@ -52,3 +52,5 @@ export const optionalAuth = async (req, res, next) => {
     next();
   }
 };
+
+export default auth;

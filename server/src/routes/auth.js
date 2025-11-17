@@ -7,7 +7,7 @@ import {
   resetPassword,
   getProfile
 } from '../controllers/authController.js';
-import { authenticateToken } from '../middleware/auth.js';
+import auth from '../middleware/auth.js';
 import {
   validateRegistration,
   validateLogin,
@@ -26,6 +26,6 @@ router.post('/verify-otp', validateOTPVerification, verifyOTP);
 router.post('/reset-password', validatePasswordReset, resetPassword);
 
 // Protected routes
-router.get('/profile', authenticateToken, getProfile);
+router.get('/profile', auth, getProfile);
 
 export default router;
